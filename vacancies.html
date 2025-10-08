@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teach For Country - Vacancies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Teach For Country</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="enroll.html">Enroll</a></li>
+                <li><a href="vacancies.html" class="active">Vacancies</a></li>
+                <li><a href="school_vacancy.html">Post Vacancy</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Available Teaching Positions</h1>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div id="vacanciesContainer" class="vacancies-grid">
+                <div class="loading">Loading vacancies...</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Teach For Country. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const vacanciesContainer = document.getElementById('vacanciesContainer');
+        fetch('vacancies.php')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network error: unable to fetch vacancies.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                vacanciesContainer.innerHTML = '';
+                if (data.length === 0) {
+                    vacanciesContainer.innerHTML = '<div>No vacancies available at this time.</div>';
+                    return;
+                }
+                data.forEach(vacancy => {
+                    const div = document.createElement('div');
+                    div.className = 'vacancy-card';
+                    div.innerHTML = `
+                        <h2>${vacancy.school_name}</h2>
+                        <p><strong>Address:</strong> ${vacancy.school_address}, ${vacancy.city}, ${vacancy.state} - ${vacancy.pincode}</p>
+                        <p><strong>Subject:</strong> ${vacancy.subject}</p>
+                        <p><strong>Grade Level:</strong> ${vacancy.grade_level}</p>
+                        <p><strong>Teachers Needed:</strong> ${vacancy.num_teachers}</p>
+                        <p><strong>Contact:</strong> ${vacancy.contact_person}, ${vacancy.contact_email}, ${vacancy.contact_phone}</p>
+                        <p><strong>Additional Info:</strong> ${vacancy.additional_info ? vacancy.additional_info : 'N/A'}</p>
+                        <p><small>Posted: ${vacancy.posted_on ? vacancy.posted_on : 'N/A'}</small></p>
+                    `;
+                    vacanciesContainer.appendChild(div);
+                });
+            })
+            .catch(error => {
+                vacanciesContainer.innerHTML = `<div class="error">Failed to load vacancies. ${error.message}</div>`;
+            });
+    });
+    </script>
+</body>
+</html>

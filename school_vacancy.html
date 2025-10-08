@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teach For Country - Post Vacancy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Teach For Country</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="enroll.html">Enroll</a></li>
+                <li><a href="vacancies.html">Vacancies</a></li>
+                <li><a href="school_vacancy.html" class="active">Post Vacancy</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Post Teacher Vacancy</h1>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="form-container">
+                <form id="vacancyForm" action="php/vacancy_submit.php" method="POST">
+                    <div class="form-group">
+                        <label for="school_name">School Name</label>
+                        <input type="text" id="school_name" name="school_name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="school_address">School Address</label>
+                        <textarea id="school_address" name="school_address" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" name="pincode" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject Required</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="grade_level">Grade Level</label>
+                        <input type="text" id="grade_level" name="grade_level" placeholder="e.g., 6-8" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="num_teachers">Number of Teachers Needed</label>
+                        <input type="number" id="num_teachers" name="num_teachers" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_person">Contact Person Name</label>
+                        <input type="text" id="contact_person" name="contact_person" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_email">Contact Email</label>
+                        <input type="email" id="contact_email" name="contact_email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact_phone">Contact Phone</label>
+                        <input type="tel" id="contact_phone" name="contact_phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additional_info">Additional Information</label>
+                        <textarea id="additional_info" name="additional_info" rows="4"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Post Vacancy</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Teach For Country. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
